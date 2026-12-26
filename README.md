@@ -100,7 +100,7 @@ Search is a first-class feature and searches across:
 Core areas:
 
 1.  Notes
-2.  Tags
+2.  Notes
 3.  Folders
 4.  Projects
 
@@ -140,7 +140,7 @@ Note
 ├── Deleted
 └── Sync State
 ```
-
+       
 A note can:
 
 -   belong to a folder
@@ -694,32 +694,36 @@ Room should be treated as the local source of truth for the UI.
 # 🧱 Suggested Project Structure
 
 ``` text
-NoteRex/
+com.codenytra.amme.noterex/
 │
-├── core/
-│   ├── database/
-│   ├── markdown/
-│   ├── navigation/
-│   └── ui/
-│
-├── data/
+├── data/                      ← كل الداتا في مكان واحد
 │   ├── local/
-│   ├── repository/
-│   └── model/
+│   │   ├── NoteRexDatabase.kt
+│   │   ├── NoteDao.kt
+│   │   ├── FolderDao.kt
+│   │   ├── TagDao.kt
+│   │   └── ProjectDao.kt
+│   ├── model/                 ← الـ Entities (NoteEntity, FolderEntity...)
+│   ├── remote/                ← Firestore (لاحقاً)
+│   └── repository/            ← NoteRepository, ProjectRepository...
 │
-├── domain/
-│   ├── note/
-│   ├── folder/
-│   ├── project/
-│   └── tag/
+├── feature/                   ← كل شاشة = فولدر فيه UI + ViewModel
+│   ├── home/      (HomeScreen, HomeViewModel)
+│   ├── notes/
+│   ├── editor/
+│   ├── folders/
+│   ├── projects/
+│   └── search/
 │
-└── feature/
-    ├── home/
-    ├── notes/
-    ├── editor/
-    ├── folders/
-    ├── projects/
-    └── search/
+├── ui/
+│   ├── theme/                 ← عندك فعلاً
+│   ├── components/            ← NoteCard, SearchBar... (المشترك)
+│   └── navigation/            ← NavGraph, Routes
+│
+├── di/                        ← Hilt modules
+├── util/                      ← Markdown, Extensions
+├── MainActivity.kt
+└── NoteRexApp.kt
 ```
 
 This structure can be adjusted as the codebase grows.
@@ -1508,5 +1512,3 @@ working.
 
 **NoteRex is where random ideas stop being random notes and start
 becoming real work.** 🦖💚
-#   N o t e R e x  
- 
